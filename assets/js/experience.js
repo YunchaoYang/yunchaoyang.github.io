@@ -22,8 +22,8 @@ const exp = [
     title: "NVIDIA DLI University Ambassador",
     cardImage: "assets/images/experience-page/experience.svg",
     place: "NVIDIA Deep Learning Institute, Gainesville, FL",
-    time: "(April 2022 – present)",
-    desp: "<li>Certified instructor for NVIDIA DLI courses on generative AI, model-parallel training, and CUDA Python. Teach at GTC and in instructor-led workshops across North America.</li> <li>Work with the DLI team to design exams and certification programs.</li> <li>Mentor teams at NVIDIA Open GPU Hackathons on porting and accelerating their code on GPUs.</li>",
+    time: "(April 2022 – 2026)",
+    desp: "<li>Certified instructor for NVIDIA DLI courses on generative AI, model-parallel training, and CUDA Python. Taught at GTC, including GTC 2025 in San Jose, CA, and in instructor-led workshops across North America.</li> <li>Worked with the DLI team to design exams and certification programs.</li> <li>Mentored teams at NVIDIA Open GPU Hackathons on porting and accelerating their code on GPUs.</li>",
   },
   {
     title: "Senior Software Engineer, Research Development",

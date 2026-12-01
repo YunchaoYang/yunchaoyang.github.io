@@ -82,11 +82,11 @@ const projects = [
   {
     title: "Teaching GPU Computing with NVIDIA DLI",
     org: "NVIDIA Deep Learning Institute",
-    year: "2022–present",
+    year: "2022–2026",
     image: D + "dli-teaching.svg",
     cats: ["hpc"],
     summary:
-      "Certified instructor for CUDA Python, deep learning, model-parallel training and generative AI with diffusion models. Teaches at GTC and workshops across North America and mentors teams at Open GPU Hackathons.",
+      "Certified instructor for CUDA Python, deep learning, model-parallel training and generative AI with diffusion models. Taught at GTC, including GTC 2025 in San Jose, CA, and workshops across North America, and mentored teams at Open GPU Hackathons.",
     tags: ["CUDA", "Model parallelism", "Diffusion models"],
     links: [
       {

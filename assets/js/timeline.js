@@ -30,10 +30,10 @@
     },
     {
       year: "2022",
-      range: "Apr 2022 – present",
+      range: "Apr 2022 – 2026",
       title: "NVIDIA DLI University Ambassador",
       place: "NVIDIA Deep Learning Institute",
-      text: "Certified instructor for generative AI, model-parallel training, CUDA Python, and deep learning; GPU hackathon mentor.",
+      text: "Certified instructor for generative AI, model-parallel training, CUDA Python, and deep learning; taught at GTC 2025 in San Jose.",
       icon: "fas fa-chalkboard-teacher",
       kind: "work",
     },

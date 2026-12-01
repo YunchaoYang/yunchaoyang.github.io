@@ -9,10 +9,17 @@
   const talks = [
     {
       type: "teaching",
-      when: "2022 – present",
+      when: "Mar 2025",
+      title: "NVIDIA DLI Instructor, GTC 2025",
+      where: "NVIDIA GTC · San Jose, CA",
+      text: "Taught hands-on NVIDIA Deep Learning Institute training at GTC, NVIDIA's flagship AI conference.",
+    },
+    {
+      type: "teaching",
+      when: "2022 – 2026",
       title: "NVIDIA DLI workshops at GTC and across North America",
       where: "NVIDIA Deep Learning Institute",
-      text: "Certified instructor for Fundamentals of Deep Learning, Accelerated Computing with CUDA Python, Model Parallelism, and Generative AI with Diffusion Models. Also helps design DLI exams and certifications.",
+      text: "Certified instructor for Fundamentals of Deep Learning, Accelerated Computing with CUDA Python, Model Parallelism, and Generative AI with Diffusion Models. Also helped design DLI exams and certifications.",
       link: {
         label: "Instructor profile",
         url: "https://www.nvidia.com/en-gb/training/instructor-directory/bio/?instructorId=0038Z00002o6ZHjQAM",
@@ -20,10 +27,10 @@
     },
     {
       type: "teaching",
-      when: "2022 – present",
+      when: "2022 – 2026",
       title: "Mentor, NVIDIA Open GPU Hackathons",
       where: "NVIDIA Open Hackathons",
-      text: "Coaches research teams through porting and accelerating their applications on GPUs, from profiling to parallel programming.",
+      text: "Coached research teams through porting and accelerating their applications on GPUs, from profiling to parallel programming.",
     },
     {
       type: "talk",
