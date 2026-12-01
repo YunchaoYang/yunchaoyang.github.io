@@ -1035,3 +1035,13 @@ form {
 .contact-links .ci-scholar {
   --ci: url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googlescholar.svg");
 }
+
+/* Dark is now the default theme: brighter nav text, and no white-to-dark flash on load */
+.dark-theme .navbar-nav .nav-link,
+.dark-theme .navbar-brand {
+  color: rgba(255, 255, 255, 0.82);
+}
+html[light-mode="dark"] .navbar {
+  background-color: #2b2a2a;
+  box-shadow: none;
+}

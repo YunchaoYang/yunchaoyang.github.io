@@ -283,8 +283,27 @@ $(document).ready(function () {
   );
 });
 
+// Theme: dark by default. "theme" is written only when a visitor clicks the toggle,
+// so the old auto-saved "lightMode=light" from earlier visits no longer forces light mode.
+function readTheme() {
+  try {
+    return localStorage.getItem("theme") === "light" ? "light" : "dark";
+  } catch (e) {
+    return "dark";
+  }
+}
+function saveTheme(theme) {
+  try {
+    localStorage.setItem("theme", theme);
+    localStorage.setItem("lightMode", theme);
+  } catch (e) {}
+}
+try {
+  localStorage.setItem("lightMode", readTheme());
+} catch (e) {}
+
 //consistent dark mode for page change
-if (localStorage.getItem("lightMode") == "dark") {
+if (readTheme() == "dark") {
   var app = document.getElementsByTagName("HTML")[0];
   app.setAttribute("light-mode", "dark");
 
@@ -299,16 +318,13 @@ if (localStorage.getItem("lightMode") == "dark") {
   for (var i = 0; i < sc.length; i++) {
     sc[i].classList.add("dsc");
   }
-} else {
-  localStorage.setItem("lightMode", "light");
 }
 
 function toggle_light_mode() {
-  console.log(localStorage.getItem("lightMode"));
   var app = document.getElementsByTagName("HTML")[0];
   var nav = document.getElementById("navbar");
-  if (localStorage.lightMode == "dark") {
-    localStorage.lightMode = "light";
+  if (readTheme() == "dark") {
+    saveTheme("light");
     app.setAttribute("light-mode", "light");
     nav.classList.remove("dark-theme");
     var sc = document.getElementsByClassName("socialicon");
@@ -317,7 +333,7 @@ function toggle_light_mode() {
     }
   } else {
     nav.classList.add("dark-theme");
-    localStorage.lightMode = "dark";
+    saveTheme("dark");
     app.setAttribute("light-mode", "dark");
     var sc = document.getElementsByClassName("socialicon");
     for (var i = 0; i < sc.length; i++) {
@@ -341,7 +357,8 @@ function updateColorOfSwiperBullets(lightMode) {
 }
 
 window.addEventListener("storage", function () {
-  if (localStorage.lightMode == "dark") {
+  var app = document.getElementsByTagName("HTML")[0];
+  if (readTheme() == "dark") {
     app.setAttribute("light-mode", "dark");
   } else {
     app.setAttribute("light-mode", "light");
