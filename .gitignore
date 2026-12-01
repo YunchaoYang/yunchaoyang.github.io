@@ -1,2 +1,5 @@
 .vscode/*
 .idea/*
+
+# Original camera photo (contains EXIF); the site uses assets/images/headshot.jpg
+assets/images/profile.jpg
