@@ -113,7 +113,7 @@
   function category(c, open) {
     return `
       <li class="ct-cat">
-        <details${open ? " open" : ""}>
+        <details id="ct-${slug(c.label)}"${open ? " open" : ""}>
           <summary class="ct-node" style="--c:${c.color}"><span class="ct-dot"></span>${esc(c.label)}<span class="ct-count">${countCat(c)}</span></summary>
           <ul>${c.items.map(leaf).join("")}</ul>
         </details>
@@ -128,17 +128,45 @@
       </li>`;
   }
 
+  // Bubble summary: one bubble per topic, area roughly proportional to its count,
+  // grouped by provider. Clicking a bubble opens and scrolls to that branch.
+  const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const diameter = (n) => Math.round(46 * Math.sqrt(n) + 34);
+
   function renderSummary() {
     const host = document.querySelector(".ct-summary");
     if (!host) return;
-    const cats = tree.children.flatMap((p) => p.children);
-    host.innerHTML = `
-      <div class="ct-bar" role="img" aria-label="Certifications by category">
-        ${cats.map((c) => `<span style="flex:${countCat(c)};background:${c.color}" title="${esc(c.label)}: ${countCat(c)}"></span>`).join("")}
-      </div>
-      <ul class="ct-legend">
-        ${cats.map((c) => `<li><span class="ct-sw" style="background:${c.color}"></span>${esc(c.label)} <b>${countCat(c)}</b></li>`).join("")}
-      </ul>`;
+    host.innerHTML = tree.children
+      .map(
+        (p) => `
+      <div class="cb-group">
+        <div class="cb-bubbles">
+          ${p.children
+            .map((c, i) => {
+              const d = diameter(countCat(c));
+              return `<button type="button" class="cb-bubble" data-target="ct-${slug(c.label)}"
+                style="--d:${d}px;--c:${c.color};--i:${i}" aria-label="${esc(c.label)}: ${countCat(c)} certifications">
+                <span class="cb-num">${countCat(c)}</span><span class="cb-lbl">${esc(c.label)}</span>
+              </button>`;
+            })
+            .join("")}
+        </div>
+        <p class="cb-provider"><span class="ct-logo ct-logo-${p.brand}" aria-hidden="true"></span>${esc(p.label)} <b>${countProv(p)}</b></p>
+      </div>`
+      )
+      .join("");
+
+    host.addEventListener("click", (e) => {
+      const b = e.target.closest(".cb-bubble");
+      if (!b) return;
+      const det = document.getElementById(b.dataset.target);
+      if (!det) return;
+      det.open = true;
+      det.scrollIntoView({ behavior: "smooth", block: "start" });
+      det.classList.remove("ct-flash");
+      void det.offsetWidth;
+      det.classList.add("ct-flash");
+    });
   }
 
   function render() {
