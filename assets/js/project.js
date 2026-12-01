@@ -14,6 +14,17 @@ const projectCategories = [
 
 const projects = [
   {
+    title: "Robust FreeCAD MCP Server",
+    org: "Open source",
+    year: "2026",
+    image: D + "freecad-mcp.svg",
+    cats: ["agentic", "infra", "software"],
+    summary:
+      "An MCP server that lets AI agents build FreeCAD parts they can trust. The agent writes one short program against a typed cad API (Code Mode in a QuickJS sandbox), so a whole build, validate and repair loop is a single call at about 15× fewer tokens. Every dimension, hole and gram is measured from the exported STEP in a separate sandboxed process, parametric models are flex-tested, and the agent gets a 4-view render of what it built. An optional embedded agent splits spec, build and review so it never grades its own work.",
+    tags: ["MCP", "Agentic AI", "Code Mode", "TypeScript", "Python", "Landlock + seccomp"],
+    links: [{ label: "GitHub", url: "https://github.com/YunchaoYang/robust-freecad-mcp", icon: "fab fa-github" }],
+  },
+  {
     title: "Speech-LLM Debate Arena",
     org: "Meta FAIR",
     year: "2026",
