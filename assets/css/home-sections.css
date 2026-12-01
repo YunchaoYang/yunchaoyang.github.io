@@ -172,3 +172,7 @@ html[light-mode="dark"] {
     transition: none;
   }
 }
+
+.home-photo {
+  object-fit: cover;
+}

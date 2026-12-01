@@ -1045,3 +1045,79 @@ html[light-mode="dark"] .navbar {
   background-color: #2b2a2a;
   box-shadow: none;
 }
+
+/* Experience submenu (Career / Certifications) */
+.nav-has-sub {
+  position: relative;
+}
+.nav-sub {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+.nav-sub a {
+  display: block;
+  padding: 6px 16px;
+  color: inherit;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+.nav-sub a:hover {
+  color: #ff8489;
+  text-decoration: none;
+}
+.nav-caret {
+  font-size: 0.75em;
+}
+@media (min-width: 992px) {
+  .nav-sub {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 170px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(20, 26, 46, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease;
+    z-index: 10;
+  }
+  .nav-has-sub:hover .nav-sub,
+  .nav-has-sub:focus-within .nav-sub {
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav-sub a {
+    color: #333;
+  }
+  html[light-mode="dark"] .nav-sub {
+    background: #2b2a2a;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+  html[light-mode="dark"] .nav-sub a {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+@media (max-width: 991px) {
+  .nav-sub {
+    padding: 0 0 4px 16px;
+  }
+  .nav-caret {
+    display: none;
+  }
+}
+.nav-has-sub > .nav-link {
+  white-space: nowrap;
+}
+.nav-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  vertical-align: middle;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}

@@ -1,0 +1,167 @@
+/* Compact page heroes: a smaller illustration plus a quick-facts panel, so content starts above the fold */
+:root {
+  --hf-card: #ffffff;
+  --hf-text: #4a4f5c;
+  --hf-head: #14161c;
+  --hf-muted: #8a8f9c;
+  --hf-chip: #f1f2f6;
+  --hf-accent: #ff8489;
+  --hf-shadow: 0 6px 24px rgba(20, 26, 46, 0.1);
+}
+html[light-mode="dark"] {
+  --hf-card: #262626;
+  --hf-text: #d4d6dc;
+  --hf-head: #ffffff;
+  --hf-muted: #a3a8b4;
+  --hf-chip: #333333;
+  --hf-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+section.hero-compact {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 1.5rem;
+}
+.hero-compact > div,
+.hero-compact > div > .row {
+  padding-top: 0.5rem !important;
+}
+.hero-compact .godown,
+.hero-compact .dropdown {
+  position: static !important;
+  padding-top: 0 !important;
+  padding-left: 15px !important;
+}
+.hero-compact .mt-5 {
+  margin-top: 0 !important;
+}
+.hero-compact svg {
+  display: block;
+  max-height: 300px;
+  width: 100%;
+  margin: 0 auto;
+}
+.hero-compact .col-md-6[style*="margin-top"] {
+  margin-top: 0 !important;
+}
+
+.hero-facts {
+  width: 100%;
+  max-width: 480px;
+  margin: 1.25rem auto 0;
+  text-align: left;
+}
+.hf-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.hf-stat {
+  background: var(--hf-card);
+  border-radius: 12px;
+  box-shadow: var(--hf-shadow);
+  padding: 10px 8px;
+  text-align: center;
+}
+.hf-num {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: linear-gradient(315deg, #d5adc8 0%, #ff8489 74%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hf-lbl {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--hf-muted);
+}
+.hf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+.hf-chips li,
+.hf-chips button {
+  background: var(--hf-chip);
+  color: var(--hf-text);
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.hf-chips li:has(button) {
+  padding: 0;
+  background: none;
+}
+.hf-chips button {
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.hf-chips button:hover {
+  border-color: var(--hf-accent);
+  color: var(--hf-head);
+}
+.hf-chips .hf-em {
+  color: var(--hf-head);
+  font-weight: 600;
+}
+.hf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hf-link {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hf-accent);
+  color: var(--hf-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.hf-link:hover,
+.hf-link.hf-primary {
+  background: var(--hf-accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .hero-compact svg {
+    max-height: 200px;
+  }
+  .hf-num {
+    font-size: 1.1rem;
+  }
+}
+
+/* Template rules restyle lists inside hero columns; pin the chip layout. */
+.hero-facts ul.hf-chips {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  min-height: 0 !important;
+  max-height: none !important;
+  gap: 6px;
+  height: auto !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+}
+.hero-facts ul.hf-chips > li {
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+/* Clear the fixed navbar */
+section.hero-compact {
+  padding-top: 84px !important;
+}

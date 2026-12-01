@@ -201,3 +201,13 @@ document.addEventListener("DOMContentLoaded", () => {
       renderProjects(active);
     });
 });
+
+// Hero focus chips: apply the matching filter and scroll to the grid.
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-jump-cat]");
+  if (!chip) return;
+  const target = document.querySelector(`.pf-chip[data-cat="${chip.dataset.jumpCat}"]`);
+  if (target) target.click();
+  const list = document.getElementById("project-list");
+  if (list) list.scrollIntoView({ behavior: "smooth", block: "start" });
+});

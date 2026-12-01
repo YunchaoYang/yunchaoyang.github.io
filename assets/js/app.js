@@ -18,7 +18,12 @@ let header = $(`
 <div class="collapse navbar-collapse " id="navbarSupportedContent">
   <ul class="navbar-nav ml-auto" id = "navbar-content">
    <li class="nav-item nav-item-hover"><a class="nav-link" href="index.html">Home</a></li>
-   <li class="nav-item nav-item-hover"><a class="nav-link" href="experience.html">Experience</a></li>
+   <li class="nav-item nav-item-hover nav-has-sub"><a class="nav-link" href="experience.html" aria-haspopup="true">Experience <span class="nav-caret" aria-hidden="true"></span></a>
+     <ul class="nav-sub">
+       <li><a href="experience.html">Career</a></li>
+       <li><a href="certifications.html">Certifications</a></li>
+     </ul>
+   </li>
    <li class="nav-item nav-item-hover"><a class="nav-link" href="projects.html">Projects</a></li>
    <li class="nav-item nav-item-hover"><a class="nav-link" href="research.html">Research</a></li>
    <li class="nav-item nav-item-hover"><a class="nav-link" href="event.html">Talks</a></li>

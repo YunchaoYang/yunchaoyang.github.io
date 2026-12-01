@@ -1,0 +1,262 @@
+/* Certification tree page */
+:root {
+  --ct-card: #ffffff;
+  --ct-text: #4a4f5c;
+  --ct-head: #14161c;
+  --ct-muted: #8a8f9c;
+  --ct-line: #cfd3dc;
+  --ct-accent: #ff8489;
+  --ct-accent2: #8c52ff;
+  --ct-hover: #f5f6fa;
+  --ct-shadow: 0 4px 16px rgba(20, 26, 46, 0.08);
+}
+html[light-mode="dark"] {
+  --ct-card: #262626;
+  --ct-text: #d4d6dc;
+  --ct-head: #ffffff;
+  --ct-muted: #a3a8b4;
+  --ct-line: #4a4a4a;
+  --ct-hover: #303030;
+  --ct-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.cert-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 120px 16px 4rem;
+}
+.cert-hero {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.cert-crumb {
+  font-size: 0.85rem;
+  color: var(--ct-muted);
+  margin-bottom: 0.5rem;
+}
+.cert-crumb a {
+  color: var(--ct-accent);
+}
+.cert-title {
+  font-size: 2.3rem;
+  color: var(--ct-head);
+}
+.cert-title span {
+  color: var(--ct-accent2);
+}
+.cert-lead {
+  color: var(--ct-muted);
+  max-width: 600px;
+  margin: 0.5rem auto 0;
+}
+
+.ct-summary {
+  background: var(--ct-card);
+  border-radius: 14px;
+  box-shadow: var(--ct-shadow);
+  padding: 16px 18px;
+  margin-bottom: 1.25rem;
+}
+.ct-bar {
+  display: flex;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+.ct-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--ct-text);
+}
+.ct-legend b {
+  color: var(--ct-head);
+}
+.ct-sw {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.ct-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+.ct-tools button {
+  border: 1px solid var(--ct-accent);
+  background: transparent;
+  color: var(--ct-head);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.ct-tools button:hover {
+  background: var(--ct-accent);
+  color: #fff;
+}
+
+/* Tree: nested lists with elbow connectors */
+.cert-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cert-tree li {
+  position: relative;
+}
+.cert-tree li li {
+  padding-left: 28px;
+}
+.cert-tree li li::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--ct-line);
+}
+.cert-tree li li:last-child::before {
+  bottom: auto;
+  height: 22px;
+}
+.cert-tree li li::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 22px;
+  width: 16px;
+  border-top: 2px solid var(--ct-line);
+}
+
+.ct-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--ct-card);
+  box-shadow: var(--ct-shadow);
+  color: var(--ct-head);
+  font-weight: 600;
+}
+.ct-root-node {
+  font-size: 1.1rem;
+  background: linear-gradient(315deg, #d5adc8 0%, #ff8489 74%);
+  color: #fff;
+}
+.ct-prov-node {
+  font-size: 1rem;
+}
+.ct-count {
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(140, 82, 255, 0.14);
+  color: var(--ct-accent2);
+  font-size: 0.78rem;
+  text-align: center;
+}
+.ct-root-node .ct-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+.ct-cat summary {
+  cursor: pointer;
+  list-style: none;
+  border-left: 4px solid var(--c);
+}
+.ct-cat summary::-webkit-details-marker {
+  display: none;
+}
+.ct-cat summary::before {
+  content: "▸";
+  color: var(--ct-muted);
+  transition: transform 0.2s ease;
+}
+.ct-cat details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.ct-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.ct-leaf a,
+.ct-leaf .ct-nolink {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 3px 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ct-text);
+  font-size: 0.9rem;
+}
+.ct-leaf a:hover {
+  background: var(--ct-hover);
+  color: var(--ct-head);
+  text-decoration: none;
+}
+.ct-leaf i {
+  font-size: 0.7rem;
+  color: var(--ct-muted);
+  margin-left: auto;
+}
+.ct-year {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ct-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-logo {
+  width: 20px;
+  height: 20px;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.ct-logo-nvidia {
+  --logo: url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nvidia.svg");
+  background: #76b900;
+}
+.ct-logo-coursera {
+  --logo: url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/coursera.svg");
+  background: #0056d2;
+}
+.ct-logo-udemy {
+  --logo: url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/udemy.svg");
+  background: #a435f0;
+}
+
+@media (max-width: 600px) {
+  .cert-tree li li {
+    padding-left: 18px;
+  }
+  .cert-tree li li::before,
+  .cert-tree li li::after {
+    left: 4px;
+  }
+  .cert-tree li li::after {
+    width: 12px;
+  }
+  .ct-leaf a,
+  .ct-leaf .ct-nolink {
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+}
